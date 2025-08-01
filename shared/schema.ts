@@ -57,17 +57,7 @@ export const smartContractTransactions = pgTable("smart_contract_transactions", 
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-export const appointments = pgTable("appointments", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").notNull().references(() => users.id),
-  title: text("title").notNull(),
-  appointmentDate: timestamp("appointment_date").notNull(),
-  providerName: text("provider_name").notNull(),
-  appointmentType: text("appointment_type").notNull(),
-  status: text("status").notNull().default("scheduled"), // scheduled, completed, cancelled
-  estimatedCost: decimal("estimated_cost", { precision: 10, scale: 2 }),
-  createdAt: timestamp("created_at").defaultNow(),
-});
+
 
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
@@ -96,10 +86,7 @@ export const insertSmartContractTransactionSchema = createInsertSchema(smartCont
   createdAt: true,
 });
 
-export const insertAppointmentSchema = createInsertSchema(appointments).omit({
-  id: true,
-  createdAt: true,
-});
+
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -109,5 +96,4 @@ export type InsertClaim = z.infer<typeof insertClaimSchema>;
 export type Claim = typeof claims.$inferSelect;
 export type InsertSmartContractTransaction = z.infer<typeof insertSmartContractTransactionSchema>;
 export type SmartContractTransaction = typeof smartContractTransactions.$inferSelect;
-export type InsertAppointment = z.infer<typeof insertAppointmentSchema>;
-export type Appointment = typeof appointments.$inferSelect;
+

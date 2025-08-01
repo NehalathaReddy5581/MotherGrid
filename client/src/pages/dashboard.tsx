@@ -45,7 +45,7 @@ export default function Dashboard() {
     );
   }
 
-  const { user, policy, claims, stats, appointments } = dashboardData || {};
+  const { user, policy, claims, stats } = dashboardData || {};
 
   return (
     <div className="min-h-screen bg-neutral-50">
@@ -94,7 +94,7 @@ export default function Dashboard() {
         </div>
 
         {/* Quick Stats Cards */}
-        <QuickStats stats={stats} nextAppointment={stats?.nextAppointment} />
+        <QuickStats stats={stats} />
 
         {/* Main Dashboard Grid */}
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
@@ -102,7 +102,6 @@ export default function Dashboard() {
           <div className="xl:col-span-2 space-y-6">
             <ClaimTimeline 
               claims={claims || []} 
-              appointments={appointments || []}
               pregnancyWeek={user?.pregnancyWeek}
             />
             <PregnancyTracker user={user} />

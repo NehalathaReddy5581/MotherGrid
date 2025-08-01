@@ -1,8 +1,7 @@
-import { type Claim, type Appointment } from "../../shared/schema";
+import { type Claim } from "../../shared/schema";
 
 interface ClaimTimelineProps {
   claims: Claim[];
-  appointments: Appointment[];
   pregnancyWeek?: string;
 }
 
@@ -68,27 +67,15 @@ const formatAmount = (amount: string) => {
   return `$${parseFloat(amount).toFixed(2)}`;
 };
 
-export default function ClaimTimeline({ claims, appointments, pregnancyWeek }: ClaimTimelineProps) {
-  // Combine claims and upcoming appointments, sort by date
-  const timelineItems = [
-    ...claims.map(claim => ({
+export default function ClaimTimeline({ claims, pregnancyWeek }: ClaimTimelineProps) {
+  // Sort claims by date
+  const timelineItems = claims
+    .map(claim => ({
       ...claim,
       type: 'claim' as const,
       date: claim.visitDate,
-    })),
-    ...appointments
-      .filter(apt => apt.status === 'scheduled' && new Date(apt.appointmentDate) > new Date())
-      .map(apt => ({
-        ...apt,
-        type: 'appointment' as const,
-        date: apt.appointmentDate,
-        status: 'scheduled',
-        title: apt.title,
-        description: `Scheduled ${apt.appointmentType}`,
-        amount: apt.estimatedCost || "0",
-        providerName: apt.providerName,
-      }))
-  ].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    }))
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
   return (
     <div className="bg-white rounded-xl p-6 shadow-sm border border-neutral-200">
@@ -103,8 +90,8 @@ export default function ClaimTimeline({ claims, appointments, pregnancyWeek }: C
 
       {timelineItems.length === 0 ? (
         <div className="text-center py-8">
-          <i className="fas fa-calendar-alt text-4xl text-neutral-300 mb-4"></i>
-          <p className="text-neutral-500">No claims or appointments yet</p>
+          <i className="fas fa-file-medical text-4xl text-neutral-300 mb-4"></i>
+          <p className="text-neutral-500">No claims submitted yet</p>
         </div>
       ) : (
         <div className="relative">
@@ -123,7 +110,7 @@ export default function ClaimTimeline({ claims, appointments, pregnancyWeek }: C
                 </div>
                 
                 <p className="text-sm text-neutral-500 mt-1">
-                  {item.type === 'claim' ? item.description : item.description}
+                  {item.description}
                 </p>
                 
                 <div className="flex items-center space-x-2 mt-2">

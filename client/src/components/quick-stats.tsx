@@ -4,13 +4,9 @@ interface QuickStatsProps {
     coverageUsed: string;
     blockchainStatus: string;
   };
-  nextAppointment?: {
-    date: string;
-    title: string;
-  } | null;
 }
 
-export default function QuickStats({ stats, nextAppointment }: QuickStatsProps) {
+export default function QuickStats({ stats }: QuickStatsProps) {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -46,17 +42,17 @@ export default function QuickStats({ stats, nextAppointment }: QuickStatsProps) 
         </div>
       </div>
 
-      {/* Next Appointment */}
+      {/* Pregnancy Week */}
       <div className="bg-white rounded-xl p-6 shadow-sm border border-neutral-200">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-neutral-500">Next Appointment</p>
+            <p className="text-sm font-medium text-neutral-500">Pregnancy Week</p>
             <p className="text-lg font-semibold text-neutral-800">
-              {nextAppointment ? formatDate(nextAppointment.date) : "None scheduled"}
+              Week 22
             </p>
           </div>
           <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-            <i className="fas fa-calendar-alt text-accent text-xl"></i>
+            <i className="fas fa-baby text-accent text-xl"></i>
           </div>
         </div>
       </div>

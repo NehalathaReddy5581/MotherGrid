@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertClaimSchema, insertAppointmentSchema } from "@shared/schema";
+import { insertClaimSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -17,27 +17,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const policy = await storage.getPolicyByUserId(userId);
       const claims = await storage.getClaimsByUserId(userId);
-      const appointments = await storage.getAppointmentsByUserId(userId);
       const smartContractTx = await storage.getSmartContractTransactionsByUserId(userId);
 
       // Calculate stats
       const activeClaims = claims.filter(c => c.status === "submitted" || c.status === "under_review").length;
       const coverageUsed = policy?.usedAmount || "0";
-      const nextAppointment = appointments.find(a => a.status === "scheduled" && new Date(a.appointmentDate) > new Date());
 
       res.json({
         user,
         policy,
         claims,
-        appointments,
         smartContractTransactions: smartContractTx,
         stats: {
           activeClaims,
           coverageUsed,
-          nextAppointment: nextAppointment ? {
-            date: nextAppointment.appointmentDate,
-            title: nextAppointment.title
-          } : null,
           blockchainStatus: "Active"
         }
       });

@@ -6,9 +6,7 @@ import {
   type Claim, 
   type InsertClaim,
   type SmartContractTransaction,
-  type InsertSmartContractTransaction,
-  type Appointment,
-  type InsertAppointment
+  type InsertSmartContractTransaction
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -35,10 +33,7 @@ export interface IStorage {
   getSmartContractTransactionsByUserId(userId: string): Promise<SmartContractTransaction[]>;
   createSmartContractTransaction(tx: InsertSmartContractTransaction): Promise<SmartContractTransaction>;
   
-  // Appointments
-  getAppointment(id: string): Promise<Appointment | undefined>;
-  getAppointmentsByUserId(userId: string): Promise<Appointment[]>;
-  createAppointment(appointment: InsertAppointment): Promise<Appointment>;
+
 }
 
 export class MemStorage implements IStorage {
@@ -46,14 +41,14 @@ export class MemStorage implements IStorage {
   private policies: Map<string, Policy>;
   private claims: Map<string, Claim>;
   private smartContractTransactions: Map<string, SmartContractTransaction>;
-  private appointments: Map<string, Appointment>;
+
 
   constructor() {
     this.users = new Map();
     this.policies = new Map();
     this.claims = new Map();
     this.smartContractTransactions = new Map();
-    this.appointments = new Map();
+
     
     // Initialize with sample user and data
     this.initializeSampleData();
@@ -158,20 +153,7 @@ export class MemStorage implements IStorage {
     };
     this.smartContractTransactions.set(tx2Id, tx2);
 
-    // Create sample appointment
-    const appointmentId = randomUUID();
-    const appointment: Appointment = {
-      id: appointmentId,
-      userId,
-      title: "Anatomy Ultrasound",
-      appointmentDate: new Date("2024-12-28"),
-      providerName: "Women's Health Center",
-      appointmentType: "ultrasound",
-      status: "scheduled",
-      estimatedCost: "800.00",
-      createdAt: new Date(),
-    };
-    this.appointments.set(appointmentId, appointment);
+
   }
 
   // User methods
@@ -309,29 +291,7 @@ export class MemStorage implements IStorage {
     return tx;
   }
 
-  // Appointment methods
-  async getAppointment(id: string): Promise<Appointment | undefined> {
-    return this.appointments.get(id);
-  }
 
-  async getAppointmentsByUserId(userId: string): Promise<Appointment[]> {
-    return Array.from(this.appointments.values())
-      .filter((appointment) => appointment.userId === userId)
-      .sort((a, b) => new Date(a.appointmentDate).getTime() - new Date(b.appointmentDate).getTime());
-  }
-
-  async createAppointment(insertAppointment: InsertAppointment): Promise<Appointment> {
-    const id = randomUUID();
-    const appointment: Appointment = { 
-      ...insertAppointment, 
-      id,
-      status: insertAppointment.status || "scheduled",
-      estimatedCost: insertAppointment.estimatedCost || null,
-      createdAt: new Date(),
-    };
-    this.appointments.set(id, appointment);
-    return appointment;
-  }
 }
 
 export const storage = new MemStorage();
