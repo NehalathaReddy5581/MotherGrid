@@ -19,6 +19,13 @@ Preferred communication style: Simple, everyday language.
 - Designed specifically for users with varying literacy levels
 - Integrated with existing dashboard functionality and claim submission system
 
+### Dashboard Components Update (August 1, 2025)
+- Replaced scheduled appointments with pregnancy milestone tracker
+- Replaced smart contract activity with healthcare provider directory
+- Added comprehensive pregnancy journey visualization with trimester progress
+- Integrated in-network provider finder with booking capabilities
+- Enhanced maternal care focus with relevant healthcare features
+
 ## System Architecture
 
 ### Frontend Architecture

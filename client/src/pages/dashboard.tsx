@@ -3,7 +3,8 @@ import { useState } from "react";
 import { Loader2 } from "lucide-react";
 import QuickStats from "../components/quick-stats";
 import ClaimTimeline from "../components/claim-timeline";
-import SmartContractActivity from "../components/smart-contract-activity";
+import PregnancyTracker from "../components/pregnancy-tracker";
+import HealthcareProviders from "../components/healthcare-providers";
 import QuickActions from "../components/quick-actions";
 import PolicyOverview from "../components/policy-overview";
 import AIAssistant from "../components/ai-assistant";
@@ -44,7 +45,7 @@ export default function Dashboard() {
     );
   }
 
-  const { user, policy, claims, smartContractTransactions, stats, appointments } = dashboardData || {};
+  const { user, policy, claims, stats, appointments } = dashboardData || {};
 
   return (
     <div className="min-h-screen bg-neutral-50">
@@ -97,14 +98,15 @@ export default function Dashboard() {
 
         {/* Main Dashboard Grid */}
         <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
-          {/* Left Column: Claim Timeline & Smart Contract Activity */}
+          {/* Left Column: Claim Timeline & Pregnancy Tracker */}
           <div className="xl:col-span-2 space-y-6">
             <ClaimTimeline 
               claims={claims || []} 
               appointments={appointments || []}
               pregnancyWeek={user?.pregnancyWeek}
             />
-            <SmartContractActivity transactions={smartContractTransactions || []} />
+            <PregnancyTracker user={user} />
+            <HealthcareProviders />
           </div>
 
           {/* Right Column: Quick Actions & Policy Info */}
