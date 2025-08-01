@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
-import QuickStats from "@/components/quick-stats";
-import ClaimTimeline from "@/components/claim-timeline";
-import SmartContractActivity from "@/components/smart-contract-activity";
-import QuickActions from "@/components/quick-actions";
-import PolicyOverview from "@/components/policy-overview";
-import AIAssistant from "@/components/ai-assistant";
-import ClaimSubmissionModal from "@/components/claim-submission-modal";
-import MobileBottomNav from "@/components/mobile-bottom-nav";
+import QuickStats from "../components/quick-stats";
+import ClaimTimeline from "../components/claim-timeline";
+import SmartContractActivity from "../components/smart-contract-activity";
+import QuickActions from "../components/quick-actions";
+import PolicyOverview from "../components/policy-overview";
+import AIAssistant from "../components/ai-assistant";
+import ClaimSubmissionModal from "../components/claim-submission-modal";
+import MobileBottomNav from "../components/mobile-bottom-nav";
 
 export default function Dashboard() {
   const [isClaimModalOpen, setIsClaimModalOpen] = useState(false);

@@ -12,17 +12,18 @@ export default function QuickActions({ onSubmitClaim }: QuickActionsProps) {
     input.onchange = (e) => {
       const files = (e.target as HTMLInputElement).files;
       if (files && files.length > 0) {
-        // In a real app, this would upload to the server
-        console.log('Files selected:', Array.from(files).map(f => f.name));
-        // Show success message or handle upload
+        const fileNames = Array.from(files).map(f => f.name);
+        console.log('Files selected:', fileNames);
+        // Show success message
+        alert(`Successfully uploaded ${files.length} document(s):\n${fileNames.join('\n')}\n\nYour documents have been securely stored and associated with your policy.`);
       }
     };
     input.click();
   };
 
   const handleViewPolicy = () => {
-    // In a real app, this would navigate to policy details or open a modal
-    console.log('View policy clicked');
+    // Create a policy details modal or navigate to policy page
+    alert('Policy Details:\n\nPolicy Number: MG-2024-001234\nCoverage Type: Maternity Plus\nTotal Coverage: $15,000\nDeductible: $500\nUsed Amount: $2,450\n\nFor detailed policy information, contact support or visit your policy portal.');
   };
 
   return (

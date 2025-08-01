@@ -1,12 +1,8 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
-import { useToast } from "@/hooks/use-toast";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Loader2, X, Upload } from "lucide-react";
+import { apiRequest } from "../lib/queryClient";
+import { useToast } from "../hooks/use-toast";
+import { type Policy } from "../../shared/schema";
 
 interface ClaimSubmissionModalProps {
   isOpen: boolean;
@@ -123,6 +119,14 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     setUploadedFiles(prev => [...prev, ...files]);
+    
+    // Show success message for file upload
+    if (files.length > 0) {
+      toast({
+        title: "Files Added",
+        description: `${files.length} document(s) added to your claim.`,
+      });
+    }
   };
 
   const removeFile = (index: number) => {
@@ -141,7 +145,7 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
             onClick={onClose}
             className="text-neutral-500 hover:text-neutral-700"
           >
-            <X className="h-6 w-6" />
+            <i className="fas fa-times text-lg"></i>
           </button>
         </div>
 
@@ -149,9 +153,9 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {/* Claim Type Selection */}
           <div>
-            <Label className="block text-sm font-medium text-neutral-700 mb-2">
+            <label className="block text-sm font-medium text-neutral-700 mb-2">
               <i className="fas fa-stethoscope mr-2"></i>Type of Visit
-            </Label>
+            </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {claimTypes.map((type) => (
                 <button
@@ -177,25 +181,26 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
           {/* Visit Details */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <Label htmlFor="visitDate">Visit Date</Label>
-              <Input
+              <label htmlFor="visitDate" className="block text-sm font-medium text-neutral-700 mb-1">Visit Date</label>
+              <input
                 id="visitDate"
                 type="date"
                 value={formData.visitDate}
                 onChange={(e) => setFormData(prev => ({ ...prev, visitDate: e.target.value }))}
                 required
+                className="w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary"
               />
             </div>
             <div>
-              <Label htmlFor="amount">Cost Amount</Label>
+              <label htmlFor="amount" className="block text-sm font-medium text-neutral-700 mb-1">Cost Amount</label>
               <div className="relative">
                 <span className="absolute left-3 top-1/2 transform -translate-y-1/2 text-neutral-500">$</span>
-                <Input
+                <input
                   id="amount"
                   type="number"
                   step="0.01"
                   placeholder="0.00"
-                  className="pl-8"
+                  className="w-full pl-8 pr-3 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary"
                   value={formData.amount}
                   onChange={(e) => setFormData(prev => ({ ...prev, amount: e.target.value }))}
                   required
@@ -206,44 +211,48 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
 
           {/* Provider Information */}
           <div>
-            <Label htmlFor="provider">Healthcare Provider</Label>
-            <Input
+            <label htmlFor="provider" className="block text-sm font-medium text-neutral-700 mb-1">Healthcare Provider</label>
+            <input
               id="provider"
               placeholder="Dr. Smith, General Hospital"
               value={formData.providerName}
               onChange={(e) => setFormData(prev => ({ ...prev, providerName: e.target.value }))}
               required
+              className="w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary"
             />
           </div>
 
           {/* Title and Description */}
           <div>
-            <Label htmlFor="title">Visit Title (Optional)</Label>
-            <Input
+            <label htmlFor="title" className="block text-sm font-medium text-neutral-700 mb-1">Visit Title (Optional)</label>
+            <input
               id="title"
               placeholder="Brief description of the visit"
               value={formData.title}
               onChange={(e) => setFormData(prev => ({ ...prev, title: e.target.value }))}
+              className="w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary"
             />
           </div>
 
           <div>
-            <Label htmlFor="description">Additional Notes (Optional)</Label>
-            <Textarea
+            <label htmlFor="description" className="block text-sm font-medium text-neutral-700 mb-1">Additional Notes (Optional)</label>
+            <textarea
               id="description"
               placeholder="Any additional details about the visit..."
               value={formData.description}
               onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+              rows={3}
+              className="w-full px-3 py-2 border border-neutral-300 rounded-md focus:ring-2 focus:ring-primary focus:border-primary resize-none"
             />
           </div>
 
           {/* Document Upload */}
           <div>
-            <Label className="block text-sm font-medium text-neutral-700 mb-2">
+            <label className="block text-sm font-medium text-neutral-700 mb-2">
               <i className="fas fa-paperclip mr-2"></i>Supporting Documents
-            </Label>
+            </label>
             <div className="border-2 border-dashed border-neutral-300 rounded-lg p-6 text-center hover:border-primary transition-colors">
-              <Upload className="mx-auto h-12 w-12 text-neutral-400 mb-2" />
+              <i className="fas fa-cloud-upload-alt text-4xl text-neutral-400 mb-2"></i>
               <p className="text-neutral-600 mb-2">Drop files here or click to browse</p>
               <p className="text-sm text-neutral-500">PDF, JPG, PNG up to 10MB each</p>
               <input
@@ -254,14 +263,13 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
                 className="hidden"
                 id="fileUpload"
               />
-              <Button
+              <button
                 type="button"
-                variant="outline"
-                className="mt-2"
+                className="mt-2 px-4 py-2 border border-neutral-300 rounded-md hover:bg-neutral-50 transition-colors"
                 onClick={() => document.getElementById('fileUpload')?.click()}
               >
                 Choose Files
-              </Button>
+              </button>
             </div>
             
             {uploadedFiles.length > 0 && (
@@ -274,7 +282,7 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
                       onClick={() => removeFile(index)}
                       className="text-red-500 hover:text-red-700"
                     >
-                      <X className="h-4 w-4" />
+                      <i className="fas fa-times text-sm"></i>
                     </button>
                   </div>
                 ))}
@@ -295,22 +303,21 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
 
           {/* Submit Buttons */}
           <div className="flex space-x-4 pt-4">
-            <Button
+            <button
               type="button"
-              variant="outline"
-              className="flex-1"
+              className="flex-1 px-4 py-2 border border-neutral-300 rounded-md hover:bg-neutral-50 transition-colors"
               onClick={onClose}
             >
               Cancel
-            </Button>
-            <Button
+            </button>
+            <button
               type="submit"
-              className="flex-1"
+              className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-blue-700 transition-colors disabled:opacity-50"
               disabled={submitClaimMutation.isPending}
             >
               {submitClaimMutation.isPending ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <i className="fas fa-spinner fa-spin mr-2"></i>
                   Submitting...
                 </>
               ) : (
@@ -319,7 +326,7 @@ export default function ClaimSubmissionModal({ isOpen, onClose, userId, policyId
                   Submit Claim
                 </>
               )}
-            </Button>
+            </button>
           </div>
         </form>
       </div>

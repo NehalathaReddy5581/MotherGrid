@@ -1,4 +1,4 @@
-import { type SmartContractTransaction } from "@shared/schema";
+import { type SmartContractTransaction } from "../../shared/schema";
 
 interface SmartContractActivityProps {
   transactions: SmartContractTransaction[];

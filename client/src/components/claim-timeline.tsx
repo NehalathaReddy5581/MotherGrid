@@ -1,4 +1,4 @@
-import { type Claim, type Appointment } from "@shared/schema";
+import { type Claim, type Appointment } from "../../shared/schema";
 
 interface ClaimTimelineProps {
   claims: Claim[];

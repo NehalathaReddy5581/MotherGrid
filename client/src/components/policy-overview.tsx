@@ -1,4 +1,4 @@
-import { type Policy } from "@shared/schema";
+import { type Policy } from "../../shared/schema";
 
 interface PolicyOverviewProps {
   policy?: Policy;
