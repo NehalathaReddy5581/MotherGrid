@@ -2,7 +2,6 @@ interface QuickStatsProps {
   stats?: {
     activeClaims: number;
     coverageUsed: string;
-    blockchainStatus: string;
   };
 }
 
@@ -57,15 +56,17 @@ export default function QuickStats({ stats }: QuickStatsProps) {
         </div>
       </div>
 
-      {/* Blockchain Status */}
+      {/* Care Provider */}
       <div className="bg-white rounded-xl p-6 shadow-sm border border-neutral-200">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-neutral-500">Smart Contracts</p>
-            <p className="text-lg font-semibold text-green-600">{stats?.blockchainStatus || "Active"}</p>
+            <p className="text-sm font-medium text-neutral-500">Care Provider</p>
+            <p className="text-lg font-semibold text-neutral-800">
+              Women's Health Center
+            </p>
           </div>
-          <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-            <i className="fas fa-link text-green-600 text-xl"></i>
+          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+            <i className="fas fa-hospital text-primary text-xl"></i>
           </div>
         </div>
       </div>

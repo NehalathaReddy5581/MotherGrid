@@ -4,7 +4,7 @@ import { Loader2 } from "lucide-react";
 import QuickStats from "../components/quick-stats";
 import ClaimTimeline from "../components/claim-timeline";
 import PregnancyTracker from "../components/pregnancy-tracker";
-import HealthcareProviders from "../components/healthcare-providers";
+
 import QuickActions from "../components/quick-actions";
 import PolicyOverview from "../components/policy-overview";
 import AIAssistant from "../components/ai-assistant";
@@ -105,7 +105,6 @@ export default function Dashboard() {
               pregnancyWeek={user?.pregnancyWeek}
             />
             <PregnancyTracker user={user} />
-            <HealthcareProviders />
           </div>
 
           {/* Right Column: Quick Actions & Policy Info */}

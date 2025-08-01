@@ -30,8 +30,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         smartContractTransactions: smartContractTx,
         stats: {
           activeClaims,
-          coverageUsed,
-          blockchainStatus: "Active"
+          coverageUsed
         }
       });
     } catch (error) {
