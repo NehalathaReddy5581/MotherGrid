@@ -7,6 +7,7 @@ import SmartContractActivity from "../components/smart-contract-activity";
 import QuickActions from "../components/quick-actions";
 import PolicyOverview from "../components/policy-overview";
 import AIAssistant from "../components/ai-assistant";
+import VoiceAssistant from "../components/voice-assistant";
 import ClaimSubmissionModal from "../components/claim-submission-modal";
 import MobileBottomNav from "../components/mobile-bottom-nav";
 
@@ -110,6 +111,12 @@ export default function Dashboard() {
           <div className="space-y-6">
             <QuickActions onSubmitClaim={() => setIsClaimModalOpen(true)} />
             <PolicyOverview policy={policy} />
+            <VoiceAssistant 
+              onSubmitClaim={() => setIsClaimModalOpen(true)}
+              onViewPolicy={() => alert('Policy Details:\n\nPolicy Number: MG-2024-001234\nCoverage Type: Maternity Plus\nTotal Coverage: $15,000\nDeductible: $500\nUsed Amount: $2,450\n\nFor detailed policy information, contact support or visit your policy portal.')}
+              userData={{ user, policy }}
+              claims={claims}
+            />
             <AIAssistant />
           </div>
         </div>

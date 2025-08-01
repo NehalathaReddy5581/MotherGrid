@@ -10,6 +10,15 @@ The platform serves as a visual claim lifecycle management system that logs medi
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+### Voice Assistant Integration (August 1, 2025)
+- Added voice-activated assistant component using Web Speech API
+- Supports voice commands for claim submission, policy viewing, and status inquiries
+- Includes text-to-speech responses for accessibility
+- Designed specifically for users with varying literacy levels
+- Integrated with existing dashboard functionality and claim submission system
+
 ## System Architecture
 
 ### Frontend Architecture
