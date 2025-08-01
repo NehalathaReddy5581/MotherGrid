@@ -38,9 +38,19 @@ export default function VoiceAssistant({ onSubmitClaim, onViewPolicy, userData, 
       recognitionRef.current.onerror = (event: any) => {
         console.error('Speech recognition error:', event.error);
         setIsListening(false);
+        
+        let errorMessage = "Please try speaking again.";
+        if (event.error === 'not-allowed') {
+          errorMessage = "Microphone access denied. Please allow microphone permissions in your browser settings and reload the page.";
+        } else if (event.error === 'no-speech') {
+          errorMessage = "No speech detected. Please speak clearly and try again.";
+        } else if (event.error === 'network') {
+          errorMessage = "Network error. Please check your internet connection.";
+        }
+        
         toast({
-          title: "Voice Recognition Error",
-          description: "Please try speaking again or check your microphone permissions.",
+          title: "Voice Recognition Issue",
+          description: errorMessage,
           variant: "destructive",
         });
       };
@@ -147,10 +157,22 @@ export default function VoiceAssistant({ onSubmitClaim, onViewPolicy, userData, 
         <div>
           <h3 className="font-semibold text-neutral-800">Voice Assistant</h3>
           <p className="text-sm text-neutral-500">
-            {isListening ? 'Listening...' : 'Click to speak'}
+            {isListening ? 'Listening...' : 'Voice-activated help'}
           </p>
         </div>
       </div>
+      
+      {!isListening && !isExpanded && (
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
+          <div className="flex items-start space-x-2">
+            <i className="fas fa-info-circle text-blue-500 text-sm mt-0.5"></i>
+            <div className="text-xs text-blue-700">
+              <p className="font-medium mb-1">Need microphone access?</p>
+              <p>Click the microphone icon in your browser's address bar to allow voice features.</p>
+            </div>
+          </div>
+        </div>
+      )}
       
       <div className="bg-white rounded-lg p-4 mb-4">
         <p className="text-sm text-neutral-700 mb-2">
@@ -196,7 +218,7 @@ export default function VoiceAssistant({ onSubmitClaim, onViewPolicy, userData, 
         
         <button 
           onClick={() => setIsExpanded(!isExpanded)}
-          className="px-3 py-2 border border-neutral-300 rounded-lg hover:bg-neutral-50 transition-colors"
+          className="px-3 py-2 border border-purple-300 rounded-lg hover:bg-purple-50 transition-colors"
         >
           <i className={`fas ${isExpanded ? 'fa-chevron-up' : 'fa-list'}`}></i>
         </button>

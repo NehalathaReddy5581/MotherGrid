@@ -96,9 +96,9 @@ export default function Dashboard() {
         <QuickStats stats={stats} nextAppointment={stats?.nextAppointment} />
 
         {/* Main Dashboard Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
           {/* Left Column: Claim Timeline & Smart Contract Activity */}
-          <div className="lg:col-span-2 space-y-6">
+          <div className="xl:col-span-2 space-y-6">
             <ClaimTimeline 
               claims={claims || []} 
               appointments={appointments || []}
@@ -111,6 +111,10 @@ export default function Dashboard() {
           <div className="space-y-6">
             <QuickActions onSubmitClaim={() => setIsClaimModalOpen(true)} />
             <PolicyOverview policy={policy} />
+          </div>
+
+          {/* Assistant Column: Voice & AI Assistants */}
+          <div className="space-y-6">
             <VoiceAssistant 
               onSubmitClaim={() => setIsClaimModalOpen(true)}
               onViewPolicy={() => alert('Policy Details:\n\nPolicy Number: MG-2024-001234\nCoverage Type: Maternity Plus\nTotal Coverage: $15,000\nDeductible: $500\nUsed Amount: $2,450\n\nFor detailed policy information, contact support or visit your policy portal.')}
@@ -119,6 +123,17 @@ export default function Dashboard() {
             />
             <AIAssistant />
           </div>
+        </div>
+        
+        {/* Mobile Assistant Section */}
+        <div className="xl:hidden mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <VoiceAssistant 
+            onSubmitClaim={() => setIsClaimModalOpen(true)}
+            onViewPolicy={() => alert('Policy Details:\n\nPolicy Number: MG-2024-001234\nCoverage Type: Maternity Plus\nTotal Coverage: $15,000\nDeductible: $500\nUsed Amount: $2,450\n\nFor detailed policy information, contact support or visit your policy portal.')}
+            userData={{ user, policy }}
+            claims={claims}
+          />
+          <AIAssistant />
         </div>
       </div>
 
